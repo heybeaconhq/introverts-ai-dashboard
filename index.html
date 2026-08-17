@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Introvert's AI — YouTube Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e0e0e0;padding:28px}
+h1{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.subtitle{font-size:12px;color:#555;margin-bottom:28px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:#1a1a1a;border-radius:10px;padding:18px 20px}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:#555;margin-bottom:6px}
+.stat-value{font-size:30px;font-weight:700;color:#fff;line-height:1}
+.stat-sub{font-size:11px;color:#444;margin-top:4px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.chart-card{background:#1a1a1a;border-radius:10px;padding:20px}
+.chart-card.full{grid-column:1/-1}
+.chart-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#555;margin-bottom:14px}
+.chart-note{font-size:10px;color:#444;margin-top:8px}
+canvas{max-width:100%}
+.top-card{background:#1a1a1a;border-radius:10px;padding:20px}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#555;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#444;text-align:left;padding:6px 10px;border-bottom:1px solid #222}
+td{font-size:12px;color:#ccc;padding:9px 10px;border-bottom:1px solid #1e1e1e;vertical-align:middle}
+tr:hover td{background:#1f1f1f}
+.rank{color:#444;font-weight:700;width:28px}
+.views-badge{font-weight:700;color:#fff}
+.footer{font-size:10px;color:#333;margin-top:24px;text-align:right}
+</style>
+</head>
+<body>
+<h1>Introvert's AI &nbsp;·&nbsp; @aiforintroverts</h1>
+<p class="subtitle">YouTube Performance Dashboard &nbsp;·&nbsp; Generated Aug 17, 2026 04:53 PT &nbsp;·&nbsp; Feb 19 – Aug 17, 2026</p>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-label">Subscribers</div>
+    <div class="stat-value">41</div>
+    <div class="stat-sub">since Feb 19, 2026</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Views</div>
+    <div class="stat-value">19,012</div>
+    <div class="stat-sub">across all 341 videos</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Videos Published</div>
+    <div class="stat-value">341</div>
+    <div class="stat-sub">17.9 per week avg</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg Views / Video</div>
+    <div class="stat-value">55.8</div>
+    <div class="stat-sub">top video: 794 views</div>
+  </div>
+</div>
+
+<div class="charts">
+  <div class="chart-card full">
+    <div class="chart-title">Views on videos by publish week (cumulative current views)</div>
+    <canvas id="viewsChart" height="70"></canvas>
+    <p class="chart-note">⚠ Shows current total views on videos published in each week — older weeks have had more time to accumulate. Not earned-per-week (needs Analytics API scope).</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Videos published per week</div>
+    <canvas id="countChart" height="130"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Avg views per video by publish week</div>
+    <canvas id="avgChart" height="130"></canvas>
+  </div>
+</div>
+
+<div class="top-card">
+  <div class="section-title">Top 10 Videos — All Time</div>
+  <table>
+    <thead><tr><th>#</th><th>Title</th><th>Views</th><th>Likes</th><th>Published</th></tr></thead>
+    <tbody>
+<tr><td class="rank">1</td><td>nvidia just bet $1 trillion that you don't need a team</td><td class="views-badge">794</td><td>4</td><td style="color:#555;font-size:12px">Mar 18</td></tr>
+<tr><td class="rank">2</td><td>the hottest job in ai is an introvert's worst nightmare</td><td class="views-badge">725</td><td>3</td><td style="color:#555;font-size:12px">Mar 22</td></tr>
+<tr><td class="rank">3</td><td>even the pentagon can't quit its AI</td><td class="views-badge">721</td><td>3</td><td style="color:#555;font-size:12px">Mar 22</td></tr>
+<tr><td class="rank">4</td><td>you never have to be on camera again</td><td class="views-badge">695</td><td>0</td><td style="color:#555;font-size:12px">Mar 21</td></tr>
+<tr><td class="rank">5</td><td>openai just built the introvert's dream workspace</td><td class="views-badge">584</td><td>4</td><td style="color:#555;font-size:12px">Mar 21</td></tr>
+<tr><td class="rank">6</td><td>openai needs 8,000 employees. this founder needed zero.</td><td class="views-badge">418</td><td>0</td><td style="color:#555;font-size:12px">Mar 22</td></tr>
+<tr><td class="rank">7</td><td>the new york times just described every introvert's dream</td><td class="views-badge">388</td><td>1</td><td style="color:#555;font-size:12px">Mar 19</td></tr>
+<tr><td class="rank">8</td><td>500 people marched against ai and accidentally proved why introve</td><td class="views-badge">380</td><td>1</td><td style="color:#555;font-size:12px">Mar 02</td></tr>
+<tr><td class="rank">9</td><td>1 in 7 workers used ai to cheat their interview. the other 6 feel</td><td class="views-badge">361</td><td>0</td><td style="color:#555;font-size:12px">Apr 10</td></tr>
+<tr><td class="rank">10</td><td>this ai listens so you never have to take notes again</td><td class="views-badge">349</td><td>3</td><td style="color:#555;font-size:12px">Mar 27</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">Built by Beacon · YouTube Data API v3 · Aug 17, 2026 04:53 PT</div>
+
+<script>
+const L=["Feb 23", "Mar 02", "Mar 09", "Mar 16", "Mar 23", "Mar 30", "Apr 06", "Apr 13", "Apr 20", "Apr 27", "Jun 15", "Jun 22", "Jun 29", "Jul 06", "Jul 13", "Jul 20", "Jul 27", "Aug 03", "Aug 10"], C=[9, 6, 2, 20, 23, 21, 14, 23, 28, 17, 4, 25, 23, 23, 26, 20, 18, 17, 22], V=[334, 961, 241, 5610, 2270, 1431, 1722, 1776, 882, 897, 147, 477, 258, 322, 277, 338, 668, 242, 235], A=[37.1, 160.2, 120.5, 280.5, 98.7, 68.1, 123.0, 77.2, 31.5, 52.8, 36.8, 19.1, 11.2, 14.0, 10.7, 16.9, 37.1, 14.2, 10.7];
+const xOpts={ticks:{color:'#444',font:{size:9},maxRotation:50,autoSkip:true,maxTicksLimit:18},grid:{color:'#1e1e1e'}};
+const yOpts={ticks:{color:'#444',font:{size:10}},grid:{color:'#1e1e1e'}};
+const base={responsive:true,plugins:{legend:{display:false}},scales:{x:xOpts,y:yOpts}};
+new Chart(document.getElementById('viewsChart'),{type:'bar',data:{labels:L,datasets:[{data:V,backgroundColor:'rgba(99,179,237,.65)',borderColor:'rgba(99,179,237,1)',borderWidth:1,borderRadius:3}]},options:base});
+new Chart(document.getElementById('countChart'),{type:'bar',data:{labels:L,datasets:[{data:C,backgroundColor:'rgba(154,215,160,.65)',borderColor:'rgba(154,215,160,1)',borderWidth:1,borderRadius:2}]},options:base});
+new Chart(document.getElementById('avgChart'),{type:'line',data:{labels:L,datasets:[{data:A,borderColor:'rgba(246,173,85,.9)',backgroundColor:'rgba(246,173,85,.07)',borderWidth:2,pointRadius:2,tension:.35,fill:true}]},options:base});
+</script>
+</body>
+</html>
