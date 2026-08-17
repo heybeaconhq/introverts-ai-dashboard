@@ -28,49 +28,52 @@ td{font-size:12px;color:#ccc;padding:9px 10px;border-bottom:1px solid #1e1e1e;ve
 tr:hover td{background:#1f1f1f}
 .rank{color:#444;font-weight:700;width:28px}
 .views-badge{font-weight:700;color:#fff}
+.big{font-size:16px;font-weight:700;color:#fff}
+.pos{color:#7bd88f} .neg{color:#e07a7a}
 .footer{font-size:10px;color:#333;margin-top:24px;text-align:right}
 </style>
 </head>
 <body>
 <h1>Introvert's AI &nbsp;·&nbsp; @aiforintroverts</h1>
-<p class="subtitle">YouTube Performance Dashboard &nbsp;·&nbsp; Generated Aug 17, 2026 04:53 PT &nbsp;·&nbsp; Feb 19 – Aug 17, 2026</p>
+<p class="subtitle">YouTube Performance Dashboard (v2 — format split + monthly trend) &nbsp;·&nbsp; Generated Aug 17, 2026 05:05 PT &nbsp;·&nbsp; Feb 19 – present</p>
 
 <div class="stats-row">
-  <div class="stat-card">
-    <div class="stat-label">Subscribers</div>
-    <div class="stat-value">41</div>
-    <div class="stat-sub">since Feb 19, 2026</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">Total Views</div>
-    <div class="stat-value">19,012</div>
-    <div class="stat-sub">across all 341 videos</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">Videos Published</div>
-    <div class="stat-value">341</div>
-    <div class="stat-sub">17.9 per week avg</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-label">Avg Views / Video</div>
-    <div class="stat-value">55.8</div>
-    <div class="stat-sub">top video: 794 views</div>
-  </div>
+  <div class="stat-card"><div class="stat-label">Subscribers</div><div class="stat-value">41</div><div class="stat-sub">since Feb 19, 2026</div></div>
+  <div class="stat-card"><div class="stat-label">Total Views</div><div class="stat-value">19,012</div><div class="stat-sub">across 341 videos</div></div>
+  <div class="stat-card"><div class="stat-label">Avg Views / Video</div><div class="stat-value">55.8</div><div class="stat-sub">top video: 794</div></div>
+  <div class="stat-card"><div class="stat-label">Shorts Share</div><div class="stat-value">91%</div><div class="stat-sub">266 shorts · 75 long-form</div></div>
 </div>
 
 <div class="charts">
   <div class="chart-card full">
-    <div class="chart-title">Views on videos by publish week (cumulative current views)</div>
-    <canvas id="viewsChart" height="70"></canvas>
-    <p class="chart-note">⚠ Shows current total views on videos published in each week — older weeks have had more time to accumulate. Not earned-per-week (needs Analytics API scope).</p>
+    <div class="chart-title">Monthly avg views per video — the decay story</div>
+    <canvas id="monthChart" height="70"></canvas>
+    <p class="chart-note">Mar 150.4 → Aug 16.7. The channel peaked in March; May's publishing gap (5 videos) broke the algorithm's testing loop.</p>
   </div>
   <div class="chart-card">
-    <div class="chart-title">Videos published per week</div>
-    <canvas id="countChart" height="130"></canvas>
+    <div class="chart-title">Views on videos by publish week</div>
+    <canvas id="viewsChart" height="130"></canvas>
+    <p class="chart-note">Cumulative current views on videos published that week — older weeks had more time to accumulate.</p>
   </div>
   <div class="chart-card">
     <div class="chart-title">Avg views per video by publish week</div>
     <canvas id="avgChart" height="130"></canvas>
+  </div>
+</div>
+
+<div class="chart-card" style="margin-bottom:24px">
+  <div class="section-title">Shorts vs Long-form — where the views come from</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div>
+      <div class="stat-label">Shorts (≤60s)</div>
+      <div class="big">17,367 views</div>
+      <div class="stat-sub">266 videos · 65.3 avg/video · 91% of all views</div>
+    </div>
+    <div>
+      <div class="stat-label">Long-form (&gt;60s)</div>
+      <div class="big">1,722 views</div>
+      <div class="stat-sub">75 videos · 23.0 avg/video · 9% of all views</div>
+    </div>
   </div>
 </div>
 
@@ -93,16 +96,17 @@ tr:hover td{background:#1f1f1f}
   </table>
 </div>
 
-<div class="footer">Built by Beacon · YouTube Data API v3 · Aug 17, 2026 04:53 PT</div>
+<div class="footer">Built by Beacon · YouTube Data API v3 · Aug 17, 2026 05:05 PT</div>
 
 <script>
-const L=["Feb 23", "Mar 02", "Mar 09", "Mar 16", "Mar 23", "Mar 30", "Apr 06", "Apr 13", "Apr 20", "Apr 27", "Jun 15", "Jun 22", "Jun 29", "Jul 06", "Jul 13", "Jul 20", "Jul 27", "Aug 03", "Aug 10"], C=[9, 6, 2, 20, 23, 21, 14, 23, 28, 17, 4, 25, 23, 23, 26, 20, 18, 17, 22], V=[334, 961, 241, 5610, 2270, 1431, 1722, 1776, 882, 897, 147, 477, 258, 322, 277, 338, 668, 242, 235], A=[37.1, 160.2, 120.5, 280.5, 98.7, 68.1, 123.0, 77.2, 31.5, 52.8, 36.8, 19.1, 11.2, 14.0, 10.7, 16.9, 37.1, 14.2, 10.7];
+const ML=["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"], MA=[34.0, 150.4, 65.8, 84.6, 18.7, 15.9, 16.7];
+const L=["Feb 23", "Mar 02", "Mar 09", "Mar 16", "Mar 23", "Mar 30", "Apr 06", "Apr 13", "Apr 20", "Apr 27", "Jun 15", "Jun 22", "Jun 29", "Jul 06", "Jul 13", "Jul 20", "Jul 27", "Aug 03", "Aug 10"], V=[334, 961, 241, 5610, 2270, 1431, 1722, 1776, 882, 897, 147, 477, 258, 322, 277, 338, 668, 242, 236], A=[37.1, 160.2, 120.5, 280.5, 98.7, 68.1, 123.0, 77.2, 31.5, 52.8, 36.8, 19.1, 11.2, 14.0, 10.7, 16.9, 37.1, 14.2, 10.7];
 const xOpts={ticks:{color:'#444',font:{size:9},maxRotation:50,autoSkip:true,maxTicksLimit:18},grid:{color:'#1e1e1e'}};
 const yOpts={ticks:{color:'#444',font:{size:10}},grid:{color:'#1e1e1e'}};
 const base={responsive:true,plugins:{legend:{display:false}},scales:{x:xOpts,y:yOpts}};
+new Chart(document.getElementById('monthChart'),{type:'line',data:{labels:ML,datasets:[{data:MA,borderColor:'rgba(246,173,85,.9)',backgroundColor:'rgba(246,173,85,.08)',borderWidth:3,pointRadius:4,tension:.3,fill:true}]},options:base});
 new Chart(document.getElementById('viewsChart'),{type:'bar',data:{labels:L,datasets:[{data:V,backgroundColor:'rgba(99,179,237,.65)',borderColor:'rgba(99,179,237,1)',borderWidth:1,borderRadius:3}]},options:base});
-new Chart(document.getElementById('countChart'),{type:'bar',data:{labels:L,datasets:[{data:C,backgroundColor:'rgba(154,215,160,.65)',borderColor:'rgba(154,215,160,1)',borderWidth:1,borderRadius:2}]},options:base});
-new Chart(document.getElementById('avgChart'),{type:'line',data:{labels:L,datasets:[{data:A,borderColor:'rgba(246,173,85,.9)',backgroundColor:'rgba(246,173,85,.07)',borderWidth:2,pointRadius:2,tension:.35,fill:true}]},options:base});
+new Chart(document.getElementById('avgChart'),{type:'line',data:{labels:L,datasets:[{data:A,borderColor:'rgba(154,215,160,.9)',backgroundColor:'rgba(154,215,160,.07)',borderWidth:2,pointRadius:2,tension:.35,fill:true}]},options:base});
 </script>
 </body>
 </html>
